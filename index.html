@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#210817">
+<title>Happy New Year My Paru ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#210817;
+  color:white;
+  font-family:Georgia,serif;
+  overflow-x:hidden;
+}
+
+.screen{
+  display:none;
+  min-height:100vh;
+  width:100%;
+  padding:30px 15px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:radial-gradient(circle at top,#711744,#210817 70%);
+  position:relative;
+}
+
+.screen.active{
+  display:flex;
+  animation:appear 0.8s ease;
+}
+
+.content{
+  width:100%;
+  max-width:750px;
+  position:relative;
+  z-index:2;
+}
+
+h1{
+  font-size:clamp(30px,7vw,55px);
+  color:#ffb5d0;
+  margin:20px 0;
+  text-shadow:0 0 15px #ff4b91;
+}
+
+h2{
+  font-size:clamp(35px,8vw,65px);
+  color:#ff5d9e;
+  margin:15px 0;
+}
+
+h3{
+  color:#ffd2e4;
+  margin:20px;
+}
+
+p{
+  font-size:19px;
+  line-height:1.8;
+  margin:20px 0;
+}
+
+button{
+  border:none;
+  background:linear-gradient(45deg,#ff286f,#ff82b0);
+  color:white;
+  padding:15px 27px;
+  border-radius:35px;
+  font-size:16px;
+  font-weight:bold;
+  margin-top:25px;
+  cursor:pointer;
+  box-shadow:0 0 20px #ff397f;
+}
+
+button:active{
+  transform:scale(.95);
+}
+
+.big-heart{
+  font-size:100px;
+  animation:heartbeat 1.2s infinite;
+}
+
+.rose{
+  font-size:140px;
+  animation:float 2s infinite ease-in-out;
+}
+
+@keyframes heartbeat{
+  50%{transform:scale(1.2)}
+}
+
+@keyframes float{
+  50%{transform:translateY(-15px) rotate(5deg)}
+}
+
+@keyframes appear{
+  from{opacity:0;transform:scale(.95)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* PHOTO GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin:25px 0;
+}
+
+.gallery img{
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  border:3px solid #ff5c91;
+  border-radius:18px;
+  box-shadow:0 0 15px #ff4d88;
+  transition:.4s;
+}
+
+.gallery img:hover{
+  transform:scale(1.04);
+}
+
+/* LETTER */
+.letter{
+  background:rgba(255,255,255,.08);
+  padding:25px;
+  border:1px solid #ff7bad;
+  border-radius:25px;
+  box-shadow:0 0 25px #a52d60;
+}
+
+.letter p{
+  text-align:left;
+  font-size:18px;
+}
+
+/* FLOATING HEARTS */
+#hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:3;
+}
+
+.heart{
+  position:absolute;
+  bottom:-30px;
+  color:#ff6ca5;
+  animation:rise 7s linear forwards;
+}
+
+@keyframes rise{
+  to{
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* FIREWORKS */
+#fireworks{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+.final{
+  z-index:2;
+}
+
+@media(max-width:500px){
+  .gallery img{height:170px}
+  .letter{padding:18px}
+  p{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<!-- FIRST SCREEN -->
+<section class="screen active" id="screen1">
+<div class="content">
+  <p>A Special Surprise For You ❤️</p>
+  <h1>HAPPY NEW YEAR</h1>
+  <h2>MY PARU ❤️</h2>
+  <h3>2027 ✨</h3>
+  <p>My New Year Begins With You...</p>
+  <button onclick="nextScreen(2)">Click For Surprise ❤️</button>
+</div>
+</section>
+
+<!-- HEART SCREEN -->
+<section class="screen" id="screen2">
+<div class="content">
+  <div class="big-heart">❤️</div>
+  <h1>For My Paru</h1>
+  <p>
+    तू माझ्या आयुष्यात आलीस आणि
+    माझं जग आणखी सुंदर झालं! 🥹
+  </p>
+  <button onclick="nextScreen(3)">One More Surprise 💕</button>
+</div>
+</section>
+
+<!-- ROSE SCREEN -->
+<section class="screen" id="screen3">
+<div class="content">
+  <h1>One Rose For You</h1>
+  <div class="rose">🌹</div>
+  <p>
+    हजारो फुलांपेक्षा सुंदर आहेस तू,
+    माझ्या प्रत्येक आनंदाचं कारण आहेस तू! ❤️
+  </p>
+  <button onclick="nextScreen(4)">Our Memories 📸</button>
+</div>
+</section>
+
+<!-- PHOTO SCREEN -->
+<section class="screen" id="screen4">
+<div class="content">
+  <h1>Our Beautiful Memories ❤️</h1>
+  <p>Every Picture Has A Special Story...</p>
+
+  <div class="gallery">
+    <img src="images/photo1.jpg" alt="Our Memory 1">
+    <img src="images/photo2.jpg" alt="Our Memory 2">
+    <img src="images/photo3.jpg" alt="Our Memory 3">
+    <img src="images/photo4.jpg" alt="Our Memory 4">
+    <img src="images/photo5.jpg" alt="Our Memory 5">
+    <img src="images/photo6.jpg" alt="Our Memory 6">
+  </div>
+
+  <button onclick="nextScreen(5)">A Letter For You 💌</button>
+</div>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="screen" id="screen5">
+<div class="content letter">
+  <h1>My Dear Paru 💌</h1>
+
+  <p>
+    प्रिय Paru,<br><br>
+
+    माझ्या आयुष्यात आल्याबद्दल
+    तुझे मनापासून आभार! ❤️<br><br>
+
+    आपण कधी हसलो, कधी भांडलो,
+    कधी रुसलो, तर कधी एकमेकांना
+    समजून घेतलं.<br><br>
+
+    पण या सगळ्यात माझ्या मनातलं
+    तुझ्यासाठीचं प्रेम नेहमी तसंच राहिलं.<br><br>
+
+    या नवीन वर्षात मला फक्त तुझी साथ,
+    तुझं हसू आणि तुझं प्रेम हवं आहे.<br><br>
+
+    तू अशीच माझ्यासोबत राहा.
+    तुझ्या प्रत्येक आनंदात मला सहभागी व्हायचं आहे.<br><br>
+
+    I Love You So Much Paru! ❤️<br><br>
+
+    Happy New Year 2027! 💕
+  </p>
+
+  <button onclick="nextScreen(6)">Final Surprise 🎆</button>
+</div>
+</section>
+
+<!-- FINAL SCREEN -->
+<section class="screen" id="screen6">
+<canvas id="fireworks"></canvas>
+
+<div class="content final">
+  <h1>❤️ I LOVE YOU ❤️</h1>
+  <h2>MY PARU</h2>
+  <div class="big-heart">💖</div>
+  <h3>Happy New Year 2027</h3>
+  <p>Forever Yours... ♾️</p>
+  <button onclick="nextScreen(1)">Watch Again ❤️</button>
+</div>
+</section>
+
+<script>
+function nextScreen(number){
+
+  document.querySelectorAll(".screen").forEach(screen=>{
+    screen.classList.remove("active");
+  });
+
+  document.getElementById("screen"+number).classList.add("active");
+
+  window.scrollTo(0,0);
+
+  if(number===6){
+    startFireworks();
+  }
+}
+
+/* HEART ANIMATION */
+function createHeart(){
+
+  const heart=document.createElement("span");
+
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(12+Math.random()*20)+"px";
+  heart.style.animationDuration=(4+Math.random()*5)+"s";
+
+  document.getElementById("hearts").appendChild(heart);
+
+  setTimeout(()=>heart.remove(),9000);
+}
+
+setInterval(createHeart,450);
+
+/* FIREWORKS */
+let fireworksStarted=false;
+
+function startFireworks(){
+
+  if(fireworksStarted)return;
+  fireworksStarted=true;
+
+  const canvas=document.getElementById("fireworks");
+  const ctx=canvas.getContext("2d");
+
+  function resize(){
+    const rect=canvas.getBoundingClientRect();
+    canvas.width=rect.width;
+    canvas.height=rect.height;
+  }
+
+  resize();
+  window.addEventListener("resize",resize);
+
+  let particles=[];
+
+  function burst(){
+
+    const x=Math.random()*canvas.width;
+    const y=Math.random()*canvas.height*.65;
+
+    for(let i=0;i<65;i++){
+
+      const angle=Math.random()*Math.PI*2;
+      const speed=1+Math.random()*5;
+
+      particles.push({
+        x:x,
+        y:y,
+        vx:Math.cos(angle)*speed,
+        vy:Math.sin(angle)*speed,
+        life:80,
+        color:`hsl(${Math.random()*360},100%,70%)`
+      });
+    }
+  }
+
+  function animate(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    if(Math.random()<.07)burst();
+
+    particles.forEach(p=>{
+
+      p.x+=p.vx;
+      p.y+=p.vy;
+      p.vy+=.025;
+      p.life--;
+
+      ctx.globalAlpha=Math.max(0,p.life/80);
+      ctx.fillStyle=p.color;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,3,0,Math.PI*2);
+      ctx.fill();
+    });
+
+    ctx.globalAlpha=1;
+
+    particles=particles.filter(p=>p.life>0);
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+}
+</script>
+
+</body>
+</html>
